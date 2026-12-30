@@ -1,0 +1,20 @@
+# Виртуальное окружение
+venv/
+.venv/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Переменные окружения и локальные базы
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite3
+
+# Служебные файлы macOS и редакторов
+.DS_Store
+.vscode/
+.idea/
