@@ -54,5 +54,18 @@ class TasksModel(Base):
     description: Mapped[str]
     status: Mapped[str] = mapped_column(String(16)) #нужно из енамс потом дефолтное значение to do поставить
     priority: Mapped[str] = mapped_column(String(8)) # нужно из енамс потом поставить деф значение medium
+    due_at: Mapped[datetime] = mapped_column(DateTime)
+    completed_at: Mapped[datetime] = mapped_column(DateTime)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=timenow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default= timenow)
     
-class CommentsModel(Base):...
+class CommentsModel(Base):
+    __tablename__ = 'comments'
+
+    comment_id: Mapped[UUID] = mapped_column(Uuid, default=uuid4, primary_key=True)
+    task_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey('tasks.task_id'))
+    author_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey('users.user_id'))
+    body: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=timenow)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default= timenow)
+    
