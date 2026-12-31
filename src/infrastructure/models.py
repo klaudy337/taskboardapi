@@ -1,4 +1,4 @@
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column,relationship
 from src.domain.clock import timenow
 from uuid import UUID, uuid4
 from sqlalchemy import Uuid, String, DateTime, ForeignKey
