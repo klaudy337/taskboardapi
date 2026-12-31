@@ -1,8 +1,9 @@
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column,relationship
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from src.domain.clock import timenow
 from uuid import UUID, uuid4
 from sqlalchemy import Uuid, String, DateTime, ForeignKey
 from datetime import datetime
+from src.domain.enums import PriorityEnum, StatusEnum
 
 class Base(DeclarativeBase):...
 
@@ -52,20 +53,23 @@ class TasksModel(Base):
     assignee_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey('users.user_id'))
     title: Mapped[str] = mapped_column(String(160))
     description: Mapped[str]
-    status: Mapped[str] = mapped_column(String(16)) #нужно из енамс потом дефолтное значение to do поставить
-    priority: Mapped[str] = mapped_column(String(8)) # нужно из енамс потом поставить деф значение medium
+    status: Mapped[str] = mapped_column(String(16), default=StatusEnum.TODO)
+    priority: Mapped[str] = mapped_column(String(8), default=PriorityEnum.MEDIUM)
     due_at: Mapped[datetime] = mapped_column(DateTime)
     completed_at: Mapped[datetime] = mapped_column(DateTime)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=timenow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default= timenow)
+
+    comments = Mapped[list['CommentsModel']] = relationship(back_populates='task', cascade='all, delete')
     
 class CommentsModel(Base):
     __tablename__ = 'comments'
 
     comment_id: Mapped[UUID] = mapped_column(Uuid, default=uuid4, primary_key=True)
-    task_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey('tasks.task_id'))
+    task_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey('tasks.task_id'), ondelete = 'CASCADE')
     author_id: Mapped[UUID] = mapped_column(Uuid, ForeignKey('users.user_id'))
     body: Mapped[str]
     created_at: Mapped[datetime] = mapped_column(DateTime, default=timenow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default= timenow)
-    
+
+    task = Mapped['TasksModel'] = relationship(back_populates='comments')
