@@ -40,7 +40,7 @@ async def get_current_user(
         session: AsyncSession = Depends(get_session)):
     token = crendentials.credentials
     payload = create_access_token(token)
-    if not 'sub' in payload:
+    if not payload or not 'sub' in payload:
         raise UnAuth(detail=f'Invalid Token or crendentials')
 
     user_id = payload.get('sub')
